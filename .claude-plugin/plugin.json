@@ -1,0 +1,8 @@
+{
+  "name": "realistic-3d",
+  "version": "1.0.0",
+  "description": "Helps Claude build more realistic 3D models for web pages (three.js), with tools that check the model and photograph it.",
+  "author": {
+    "name": "Omar Mosaad"
+  }
+}

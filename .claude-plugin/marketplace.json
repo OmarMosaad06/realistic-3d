@@ -1,0 +1,14 @@
+{
+  "name": "omar-realistic-3d",
+  "description": "Helps Claude build more realistic 3D models for web pages (three.js), with tools that check the model and photograph it.",
+  "owner": {
+    "name": "Omar Mosaad"
+  },
+  "plugins": [
+    {
+      "name": "realistic-3d",
+      "source": "./",
+      "description": "Helps Claude build more realistic 3D models for web pages (three.js), with tools that check the model and photograph it."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>3D model</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{height:100%;margin:0;background:#c9c3b9}canvas{display:block;width:100%;height:100%;touch-action:none}#load{position:fixed;inset:0;display:grid;place-content:center;font:600 16px system-ui}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.11/build/index.module.js","three-bvh-csg":"https://cdn.jsdelivr.net/npm/three-bvh-csg@0.0.19/build/index.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas><div id="load">Setting up the studio…</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Studio } from './kit/studio.js';
+import { texturesReady } from './kit/materials.js';
+import { build } from './model.js';                 // your model: export function build() { return a THREE.Group }
+
+const canvas = document.getElementById('c'), studio = window.studio = new Studio(canvas, { rig: 'studio', background: ['#efece6', '#c9c3b9'] });
+const model = window.model = await build(); studio.scene.add(model); await texturesReady();
+studio.fit(model).light(18).view({ az: 32, el: 16, fill: .8 });
+const controls = studio.controls = new OrbitControls(studio.camera, canvas);
+Object.assign(controls, { enableDamping: true, enablePan: false, maxPolarAngle: 1.52, minDistance: studio.reach * 1.5, maxDistance: studio.reach * 14 }); controls.target.copy(studio.target);
+let moving = 0; controls.addEventListener('change', () => { moving = 3; studio.target.copy(controls.target); });
+new ResizeObserver(() => { if (!location.search) studio.resize(canvas.clientWidth, canvas.clientHeight); }).observe(canvas);
+if (location.search !== '?look') await studio.run(() => { controls.update(); return moving-- > 0 ? 'camera' : false; });   // waits for the first finished picture
+document.getElementById('load').remove(); window.ready = true;
+</script>
+</body>
+</html>
